@@ -1,0 +1,16 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#eef4ff",
+    "primaryBorderColor": "#4a6fa5",
+    "primaryTextColor": "#1a1a1a",
+    "lineColor": "#4a6fa5",
+    "noteBkgColor": "#fff8dc",
+    "noteBorderColor": "#c9a227",
+    "actorBkg": "#eef4ff",
+    "actorBorder": "#4a6fa5",
+    "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "15px"
+  },
+  "sequence": { "useMaxWidth": false, "wrap": true }
+}

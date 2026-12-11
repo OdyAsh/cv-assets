@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant U as User (WhatsApp)
+    participant M as Meta
+    participant W as WhatsApp service
+    participant A as Auth service
+    participant P as API service
+
+    U->>M: "What is Ansari?"
+    M->>W: POST /whatsapp (signed)
+    W-->>M: 200 OK immediately
+    Note over W,M: Meta is satisfied, no retry
+    W->>W: verify signature, parse payload,<br/>check prefix (!s / !d / none)
+    W->>A: exchange BSUID for a JWT
+    A-->>W: JWT (cached 14 min)
+    W->>P: find-or-create the user's one thread
+    P-->>W: thread id
+    W->>P: request the answer (streamed)
+    P-->>W: SSE stream of the answer
+    W->>W: aggregate stream, split to 4K,<br/>markdown to WhatsApp, detect RTL
+    W->>M: send reply
+    M->>U: answer
