@@ -1,0 +1,30 @@
+flowchart LR
+    MSG["One WhatsApp number<br/>(every message reaches<br/>all three environments)"]
+
+    MSG --> PROD
+    MSG --> STG
+    MSG --> DEV
+
+    PROD["Production"] -->|"no prefix"| A1["Answers"]
+    PROD -->|"!s or !d"| I1["Ignores"]
+
+    STG["Staging"] -->|"!s text"| A2["Answers"]
+    STG -->|"anything else"| I2["Ignores"]
+
+    DEV["Development"] -->|"!d text"| A3["Answers"]
+    DEV -->|"anything else"| I3["Ignores"]
+
+    A1 --> R["User gets<br/>exactly one reply"]
+    A2 --> R
+    A3 --> R
+
+    classDef msg fill:#e8f0fe,stroke:#4a6fa5,color:#1a1a1a
+    classDef env fill:#eef4ff,stroke:#4a6fa5,color:#1a1a1a
+    classDef yes fill:#e6f4ea,stroke:#2e7d32,color:#1a1a1a
+    classDef no fill:#fce8e6,stroke:#c62828,color:#1a1a1a
+    classDef res fill:#fff8dc,stroke:#c9a227,color:#1a1a1a
+    class MSG msg
+    class PROD,STG,DEV env
+    class A1,A2,A3 yes
+    class I1,I2,I3 no
+    class R res
